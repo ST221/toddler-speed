@@ -19,15 +19,19 @@ TOTAL_CHARS = 180
 
 def compose(word, note):
     """The entry, or a ValueError naming the limit it breaks."""
-    if not word.isalpha():
-        raise ValueError(f"{word!r} is not one word")
+    if not word.isalpha() or not word[0].isupper():
+        raise ValueError(f"{word!r} is not one capitalised word")
+    if word.lower() in note.lower():
+        raise ValueError("the note repeats the word instead of paying it off")
     if len(note.split()) > NOTE_WORDS:
         raise ValueError(f"the note has {len(note.split())} words, {NOTE_WORDS} allowed")
     if len(note) > NOTE_CHARS:
         raise ValueError(f"the note has {len(note)} characters, {NOTE_CHARS} allowed")
     entry = f"{word}. {note}"
-    if len(entry) > TOTAL_CHARS or "\n" in entry:
-        raise ValueError("the entry is too long or not one line")
+    if len(entry) > TOTAL_CHARS:
+        raise ValueError(f"the entry has {len(entry)} characters, {TOTAL_CHARS} allowed")
+    if len(entry.splitlines()) != 1 or entry != entry.strip():
+        raise ValueError("the entry is not one clean line")
     return entry
 
 
