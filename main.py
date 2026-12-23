@@ -1,0 +1,46 @@
+"""Entry for "One Word for Your Wi-Fi Speed Right Now".
+
+One word: Toddler. Anyone who has walked anywhere with one knows the speed.
+
+The first version glued the word to the note and hoped. The brief counts: one word, a note of
+at most eight words and 100 characters, 180 characters in all. This version counts too.
+"""
+
+import os
+import sys
+
+WORD = "Toddler"
+NOTE = "Each email stops to show me a stick."
+
+NOTE_WORDS = 8
+NOTE_CHARS = 100
+TOTAL_CHARS = 180
+
+
+def compose(word, note):
+    """The entry, or a ValueError naming the limit it breaks."""
+    if not word.isalpha():
+        raise ValueError(f"{word!r} is not one word")
+    if len(note.split()) > NOTE_WORDS:
+        raise ValueError(f"the note has {len(note.split())} words, {NOTE_WORDS} allowed")
+    if len(note) > NOTE_CHARS:
+        raise ValueError(f"the note has {len(note)} characters, {NOTE_CHARS} allowed")
+    entry = f"{word}. {note}"
+    if len(entry) > TOTAL_CHARS or "\n" in entry:
+        raise ValueError("the entry is too long or not one line")
+    return entry
+
+
+def main():
+    try:
+        entry = compose(WORD, NOTE)
+    except ValueError as problem:
+        sys.exit(f"entry.txt not written: {problem}")
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "entry.txt"), "wb") as out:
+        out.write(entry.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    main()
