@@ -42,8 +42,11 @@ def main():
         sys.exit(f"entry.txt not written: {problem}")
     folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, "entry.txt"), "wb") as out:
+    path = os.path.join(folder, "entry.txt")
+    with open(path, "wb") as out:
         out.write(entry.encode("utf-8"))
+    print(f"{path}: 1 word, then {len(NOTE.split())} of {NOTE_WORDS}")
+    print(entry)
 
 
 if __name__ == "__main__":

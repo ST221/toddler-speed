@@ -11,7 +11,7 @@ A Wi-Fi speed in one word, with a note of eight.
 ## Try it
 
 ```
-MAKEFUN_OUTPUT_DIR=./demo python3 main.py; cat ./demo/entry.txt
+MAKEFUN_OUTPUT_DIR=./demo python3 main.py
 ```
 
 The script counts words and characters against the contest's limits, then writes `entry.txt`. No dependencies.
